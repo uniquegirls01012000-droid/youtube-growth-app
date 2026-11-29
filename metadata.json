@@ -1,0 +1,6 @@
+{
+  "name": "YouTube Growth Assistant",
+  "description": "AI-powered YouTube Growth Assistant for creators — SEO optimization, 30-day content planning, smart task & reminder tracking, monetization progress, and multi-channel growth coaching in Bengali and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

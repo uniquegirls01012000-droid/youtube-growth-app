@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn" class="dark">
+  <head>
+    <script>
+      (function () {
+        try {
+          var desc = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (desc && desc.get && !desc.set && desc.configurable) {
+            Object.defineProperty(window, 'fetch', {
+              get: desc.get,
+              set: function () {},
+              configurable: true,
+              enumerable: desc.enumerable,
+            });
+          }
+        } catch (e) {}
+        function isExtError(src, stack) {
+          var s = String(src || '');
+          var st = String(stack || '');
+          return (
+            s.indexOf('chrome-extension://') === 0 ||
+            s.indexOf('moz-extension://') === 0 ||
+            s.indexOf('safari-extension://') === 0 ||
+            st.indexOf('chrome-extension://') !== -1 ||
+            st.indexOf('moz-extension://') !== -1
+          );
+        }
+        window.addEventListener(
+          'error',
+          function (ev) {
+            if (isExtError(ev.filename, ev.error && ev.error.stack)) {
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (ev) {
+            var reason = ev.reason;
+            if (reason && isExtError('', reason.stack || String(reason))) {
+              ev.preventDefault();
+              ev.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>YouTube Growth Assistant — AI Creator Dashboard</title>
+    <meta
+      name="description"
+      content="AI-powered YouTube Growth Assistant for creators — SEO optimization, 30-day content planning, smart task & reminder tracking, monetization progress, and multi-channel growth coaching in Bengali and English."
+    />
+    <meta property="og:title" content="YouTube Growth Assistant" />
+    <meta
+      property="og:description"
+      content="AI-powered YouTube Growth Assistant for creators — SEO optimization, 30-day content planning, monetization tracking, and growth coaching in Bengali & English."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0F17" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="YT Growth" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0B0F17] text-slate-100 antialiased selection:bg-rose-500/30 selection:text-rose-100">
+    <div id="root"></div>
+    <script src="/api/supabase-config.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
